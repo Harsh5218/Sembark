@@ -9,7 +9,7 @@ class BaseRepository
     /**Send mail */
     public function sendMail($data , $template, $subject)
     {
-        Mail::to('harshbhardwaj643@gmail.com')->send(new SendEmail($data, $template, $subject));
+        Mail::to($data['email'])->send(new SendEmail($data, $template, $subject));
         return true;
     }
 }
